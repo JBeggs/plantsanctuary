@@ -27,7 +27,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # See https://docs.djangoproject.com/en/2.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 's80n+h2p)j$4yv08ny^&pvohmc@fl1+8h3ghxn=_tiz7%q&099'
+SECRET_KEY = os.environ['SECRET_KEY']
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -115,7 +115,7 @@ DATABASES = {
         # 'NAME': 'jodybeggs$content_server',
         'HOST': '127.0.0.1',
         'NAME': 'plantsanctuary$content_server',
-        'PASSWORD': 'dfasdfsdaf424ffdsdad!@',
+        'PASSWORD': os.environ.get('DB_PASSWORD', ''),
         'PORT': '',
         'USER': 'jodybeggs'
     }
@@ -327,7 +327,7 @@ SOCIALACCOUNT_PROVIDERS = {
 }
 TOKEN_LENGTH = 100
 
-STRIPE_SECRET_KEY = 'Fsdfasfdafsd4f3@R231R'
+STRIPE_SECRET_KEY = os.environ.get('STRIPE_SECRET_KEY', '')
 
 REST_FRAMEWORK = {
     # Use Django's standard `django.contrib.auth` permissions,
